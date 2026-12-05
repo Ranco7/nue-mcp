@@ -1,0 +1,83 @@
+# Nue MCP
+
+简体中文 · [English](README.en.md)
+
+Nue MCP 是一个为 AI Agent 提供网页读取和搜索的 MCP 服务器。读取只需一个 URL；搜索只需一句问题或几个关键词。
+
+## 为什么做 Nue
+
+起初只是想把 𝕏 上的一张梗图分享给 Agent。自己点开就能看，Agent 却常常只读到登录页，得再发一次截图或把帖子抄过来。Nue 从这件小事开始：希望发一个链接过去，就能一起聊里面的东西。
+
+## 核心用法
+
+| 用法 | 最少参数 | 返回 |
+| --- | --- | --- |
+| 读取链接 | `url` | 网页正文或整理后的公开帖子内容；Nue 自动选择读取方式。 |
+| 搜索网页 | `query` | 按相关性排序的来源链接与摘录。 |
+
+```js
+nue_mcp_fetch({ url: "https://example.org/" })
+nue_mcp_search({ query: "Git 如何撤销上一次提交并保留改动？" })
+```
+
+在支持 MCP 的聊天客户端里，也可以只贴链接，或直接问问题。遇到长内容可以续读；需要指定来源、筛选范围或调整读取格式时，再加相应参数。Nue 默认启动 Lite，保留读取、搜索和结果续读；需要更多控制时设置 `NUE_TOOLSET=full`。
+
+## 快速开始
+
+需要 **Node.js 20 或更新版本**，以及支持 stdio 或 Streamable HTTP 的 MCP 客户端。以下命令从解压后的源码根目录运行。
+
+### 本地：stdio
+
+```sh
+npm ci
+```
+
+在客户端的 MCP 配置中加入下面这段，把 `/absolute/path/to/nue-mcp` 换成实际源码目录。由客户端启动进程；使用图形客户端时，若找不到 `node`，将 `command` 换成 Node 的绝对路径。
+
+```json
+{
+  "mcpServers": {
+    "nue": {
+      "command": "node",
+      "args": ["/absolute/path/to/nue-mcp/bin/stdio.mjs"]
+    }
+  }
+}
+```
+
+### 本地 HTTP 或自托管服务器
+
+在本机启动，或登录服务器后执行同一条命令。默认端口是 `8787`，可用 `PORT` 更改。
+
+```sh
+npm ci && HOST=127.0.0.1 npm start
+```
+
+在运行 Nue 的机器上检查：
+
+```sh
+curl -fsS http://127.0.0.1:8787/health
+```
+
+`ok` 为 `true` 表示服务已启动；响应还会列出启用的工具。MCP 客户端连接的是 **`http://127.0.0.1:8787/mcp`**，不是健康检查地址。连接后，用「核心用法」中的两个例子分别检查读取和搜索；健康检查本身不检查上游服务。
+
+远程客户端接入时，保持 Nue 监听回环地址，用反向代理在 **HTTPS** 上转发 `/mcp`，并用 systemd 等服务管理器托管 Node 进程。为服务设置 `MCP_AUTH_TOKEN`，通过客户端或接入层发送对应的 Bearer 凭据。面向浏览器的接入可设置 `ALLOWED_ORIGINS`；来源白名单不能代替鉴权。自托管实例具备对外发起请求的能力，建议只向受信任的用户开放。
+
+## 配置
+
+| 环境变量 | 用途 |
+| --- | --- |
+| `NUE_TOOLSET` | 默认 `lite`；设为 `full` 启用高级工具。 |
+| `FIRECRAWL_API_KEY` | 配置 Firecrawl 的可选能力。 |
+| `HOST` / `PORT` | HTTP 监听地址及端口。 |
+| `MCP_AUTH_TOKEN` / `ALLOWED_ORIGINS` | HTTP Bearer 鉴权、浏览器来源白名单。 |
+
+## 依赖与致谢
+
+**FxTwitter** 为公开 𝕏 帖子和讨论串提供读取来源。Nue 会自动将支持的 𝕏 链接转换到对应的 FxTwitter 读取入口，并针对返回结构整理正文、媒体链接和可获取的回复。帖子被删除、设为私密或上游暂时不可用时，返回内容可能不完整。
+
+**Exa、Parallel、Keenable、Firecrawl** 是可用的搜索或内容读取上游。启用范围取决于配置与上游可用性；自托管 Nue 不等于自托管这些上游。相关 URL 或查询可能按读取和搜索策略发送给所用的上游服务。
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。

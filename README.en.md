@@ -1,0 +1,83 @@
+# Nue MCP
+
+[简体中文](README.md) · English
+
+Nue MCP is an MCP server for reading web content and searching the web from AI agents. A URL is enough to read a page. A question or a few keywords is enough to search.
+
+## Why Nue exists
+
+It started with a meme on X that I wanted to share with an agent. I could open the link, but the agent would often see only a sign-in page. I'd end up taking a screenshot or copying the post. I wanted to paste the link and talk about what was in it.
+
+## Core usage
+
+| Task | Minimum input | Output |
+| --- | --- | --- |
+| Read a link | `url` | Page text or structured content from a public post. Nue selects the reader automatically. |
+| Search the web | `query` | Source links and excerpts ranked by relevance. |
+
+```js
+nue_mcp_fetch({ url: "https://example.org/" })
+nue_mcp_search({ query: "How do I undo the last Git commit but keep the changes?" })
+```
+
+In an MCP-enabled chat client, paste a link or ask a question. Continue reading if a result is truncated, or pass extra parameters to select a source, narrow the search, or change the output format. Nue starts in Lite mode, which includes reading, search, and continuation. Set `NUE_TOOLSET=full` for advanced tools.
+
+## Getting started
+
+You'll need **Node.js 20 or later** and an MCP client that supports stdio or Streamable HTTP. Run these commands from the root of the extracted source directory.
+
+### Local: stdio
+
+```sh
+npm ci
+```
+
+Add the following to your client's MCP configuration. Replace `/absolute/path/to/nue-mcp` with the path to the source directory. The client starts Nue. If a graphical client cannot find `node`, set `command` to the absolute path to the Node executable.
+
+```json
+{
+  "mcpServers": {
+    "nue": {
+      "command": "node",
+      "args": ["/absolute/path/to/nue-mcp/bin/stdio.mjs"]
+    }
+  }
+}
+```
+
+### Local HTTP or self-hosting
+
+Run the same command on your computer or on the server. The default port is `8787`; set `PORT` to change it.
+
+```sh
+npm ci && HOST=127.0.0.1 npm start
+```
+
+Check the service from the machine running Nue:
+
+```sh
+curl -fsS http://127.0.0.1:8787/health
+```
+
+An `ok` value of `true` means the service is running. The response also lists the enabled tools. Point your MCP client at **`http://127.0.0.1:8787/mcp`**. Once connected, try both core examples above: the health endpoint does not check upstream services.
+
+For remote access, keep Nue bound to the loopback address, forward `/mcp` over **HTTPS** through a reverse proxy, and run the Node process under a service manager such as systemd. Set `MCP_AUTH_TOKEN` and configure the client or gateway to send it as a Bearer token. For browser clients, configure `ALLOWED_ORIGINS` as needed; it does not replace authentication. Since Nue makes outbound web requests, restrict access to trusted users.
+
+## Configuration
+
+| Environment variable | Purpose |
+| --- | --- |
+| `NUE_TOOLSET` | Defaults to `lite`. Set to `full` to enable advanced tools. |
+| `FIRECRAWL_API_KEY` | Enables optional Firecrawl capabilities. |
+| `HOST` / `PORT` | HTTP listen address and port. |
+| `MCP_AUTH_TOKEN` / `ALLOWED_ORIGINS` | HTTP Bearer authentication and allowed browser origins. |
+
+## Upstream services and acknowledgments
+
+**FxTwitter** provides a source for public X posts and threads. Nue rewrites supported X URLs to their FxTwitter equivalents and parses the response for post text, media links, and available replies. Results may be incomplete if a post is deleted or private, or if an upstream service is unavailable.
+
+**Exa, Parallel, Keenable, and Firecrawl** are available as search or reading providers. Availability depends on configuration and on each provider. Self-hosting Nue does not self-host its providers. Nue may send URLs or queries to a provider when it uses that provider to read or search.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,45 @@
+{
+  "name": "nue-mcp",
+  "version": "0.5.6",
+  "description": "Web reading and search for AI agents over MCP.",
+  "type": "module",
+  "main": "lib/server.mjs",
+  "bin": {
+    "nue-mcp": "bin/http.mjs",
+    "nue-mcp-stdio": "bin/stdio.mjs",
+    "chatgpt-web-tools-mcp": "bin/http.mjs",
+    "chatgpt-web-tools-mcp-stdio": "bin/stdio.mjs"
+  },
+  "exports": {
+    ".": "./lib/server.mjs",
+    "./search": "./lib/search.mjs",
+    "./fetch": "./lib/fetch.mjs"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "README.md",
+    "LICENSE",
+    "README.en.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/http.mjs",
+    "stdio": "node bin/stdio.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build:worker": "node scripts/build-worker.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "diff": "8.0.4",
+    "ipaddr.js": "2.2.0",
+    "undici": "6.22.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

@@ -20,7 +20,7 @@ nue_mcp_fetch({ url: "https://example.org/" })
 nue_mcp_search({ query: "How do I undo the last Git commit but keep the changes?" })
 ```
 
-In an MCP-enabled chat client, paste a link or ask a question. Continue reading if a result is truncated, or pass extra parameters to select a source, narrow the search, or change the output format. Nue starts in Lite mode, which includes reading, search, and continuation. Set `NUE_TOOLSET=full` for advanced tools.
+In an MCP-enabled chat client, paste a link or ask a question. Continue reading if a result is truncated, or pass extra parameters to select a source, narrow the search, or change the output format. Nue starts in Lite mode by default (Full is recommended), which includes reading, search, and continuation. Set `NUE_TOOLSET=full` for advanced tools.
 
 ## Getting started
 
@@ -67,7 +67,7 @@ For remote access, keep Nue bound to the loopback address, forward `/mcp` over *
 
 | Environment variable | Purpose |
 | --- | --- |
-| `NUE_TOOLSET` | Defaults to `lite`. Set to `full` to enable advanced tools. |
+| `NUE_TOOLSET` | Defaults to `lite` (`full` recommended). Set to `full` to enable advanced tools. |
 | `FIRECRAWL_API_KEY` | Enables optional Firecrawl capabilities. |
 | `HOST` / `PORT` | HTTP listen address and port. |
 | `MCP_AUTH_TOKEN` / `ALLOWED_ORIGINS` | HTTP Bearer authentication and allowed browser origins. |

@@ -20,7 +20,7 @@ nue_mcp_fetch({ url: "https://example.org/" })
 nue_mcp_search({ query: "Git 如何撤销上一次提交并保留改动？" })
 ```
 
-在支持 MCP 的聊天客户端里，也可以只贴链接，或直接问问题。遇到长内容可以续读；需要指定来源、筛选范围或调整读取格式时，再加相应参数。Nue 默认启动 Lite，保留读取、搜索和结果续读；需要更多控制时设置 `NUE_TOOLSET=full`。
+在支持 MCP 的聊天客户端里，也可以只贴链接，或直接问问题。遇到长内容可以续读；需要指定来源、筛选范围或调整读取格式时，再加相应参数。Nue 默认启动 Lite（推荐使用 Full），保留读取、搜索和结果续读；需要更多控制时设置 `NUE_TOOLSET=full`。
 
 ## 快速开始
 
@@ -67,7 +67,7 @@ curl -fsS http://127.0.0.1:8787/health
 
 | 环境变量 | 用途 |
 | --- | --- |
-| `NUE_TOOLSET` | 默认 `lite`；设为 `full` 启用高级工具。 |
+| `NUE_TOOLSET` | 默认 `lite`（推荐 `full`）；设为 `full` 启用高级工具。 |
 | `FIRECRAWL_API_KEY` | 配置 Firecrawl 的可选能力。 |
 | `HOST` / `PORT` | HTTP 监听地址及端口。 |
 | `MCP_AUTH_TOKEN` / `ALLOWED_ORIGINS` | HTTP Bearer 鉴权、浏览器来源白名单。 |

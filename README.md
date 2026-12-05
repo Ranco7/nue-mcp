@@ -1,8 +1,8 @@
-# Nue MCP
+# Nue Web MCP
 
 简体中文 · [English](README.en.md)
 
-Nue MCP 是一个为 AI Agent 提供网页读取和搜索的 MCP 服务器。读取只需一个 URL；搜索只需一句问题或几个关键词。
+Nue Web MCP 是一个为 AI Agent 提供网页读取和搜索的 MCP 服务器。读取只需一个 URL；搜索只需一句问题或几个关键词。
 
 ## 为什么做 Nue
 
@@ -32,14 +32,14 @@ nue_mcp_search({ query: "Git 如何撤销上一次提交并保留改动？" })
 npm ci
 ```
 
-在客户端的 MCP 配置中加入下面这段，把 `/absolute/path/to/nue-mcp` 换成实际源码目录。由客户端启动进程；使用图形客户端时，若找不到 `node`，将 `command` 换成 Node 的绝对路径。
+在客户端的 MCP 配置中加入下面这段，把 `/absolute/path/to/nue-web-mcp` 换成实际源码目录。由客户端启动进程；使用图形客户端时，若找不到 `node`，将 `command` 换成 Node 的绝对路径。
 
 ```json
 {
   "mcpServers": {
     "nue": {
       "command": "node",
-      "args": ["/absolute/path/to/nue-mcp/bin/stdio.mjs"]
+      "args": ["/absolute/path/to/nue-web-mcp/bin/stdio.mjs"]
     }
   }
 }

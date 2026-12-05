@@ -1,10 +1,12 @@
 {
-  "name": "nue-mcp",
+  "name": "nue-web-mcp",
   "version": "0.5.6",
   "description": "Web reading and search for AI agents over MCP.",
   "type": "module",
   "main": "lib/server.mjs",
   "bin": {
+    "nue-web-mcp": "bin/http.mjs",
+    "nue-web-mcp-stdio": "bin/stdio.mjs",
     "nue-mcp": "bin/http.mjs",
     "nue-mcp-stdio": "bin/stdio.mjs",
     "chatgpt-web-tools-mcp": "bin/http.mjs",

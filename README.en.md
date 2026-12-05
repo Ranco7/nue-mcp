@@ -1,8 +1,8 @@
-# Nue MCP
+# Nue Web MCP
 
 [简体中文](README.md) · English
 
-Nue MCP is an MCP server for reading web content and searching the web from AI agents. A URL is enough to read a page. A question or a few keywords is enough to search.
+Nue Web MCP is an MCP server for reading web content and searching the web from AI agents. A URL is enough to read a page. A question or a few keywords is enough to search.
 
 ## Why Nue exists
 
@@ -32,14 +32,14 @@ You'll need **Node.js 20 or later** and an MCP client that supports stdio or Str
 npm ci
 ```
 
-Add the following to your client's MCP configuration. Replace `/absolute/path/to/nue-mcp` with the path to the source directory. The client starts Nue. If a graphical client cannot find `node`, set `command` to the absolute path to the Node executable.
+Add the following to your client's MCP configuration. Replace `/absolute/path/to/nue-web-mcp` with the path to the source directory. The client starts Nue. If a graphical client cannot find `node`, set `command` to the absolute path to the Node executable.
 
 ```json
 {
   "mcpServers": {
     "nue": {
       "command": "node",
-      "args": ["/absolute/path/to/nue-mcp/bin/stdio.mjs"]
+      "args": ["/absolute/path/to/nue-web-mcp/bin/stdio.mjs"]
     }
   }
 }
